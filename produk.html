@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Produk - Farm Smart Chicken</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="fx.css">
+    <script>try{if(sessionStorage.getItem("sf_t")){document.documentElement.classList.add("sf-entering");setTimeout(function(){document.documentElement.classList.remove("sf-entering")},2500)}}catch(e){}</script>
+</head>
+<body>
+    
+    <div class="top-bar">
+        <div class="top-bar-inner">
+            <div class="top-bar-left">
+                <span class="badge-system">SMART POULTRY SYSTEM</span>
+                <span>Suhu Kandang: <strong class="live-temp">28.6°C</strong></span>
+                <span>Kelembapan: <strong class="live-hum">64.2% RH</strong></span>
+                <span>Status: <strong class="text-emerald">Optimal</strong></span>
+            </div>
+            <div>Pantau Sensor Real-Time <span class="live-dot"></span></div>
+        </div>
+    </div>
+
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="brand">
+                <div class="brand-icon">🐔</div>
+                <div class="brand-text">
+                    <h1>Farm Smart Chicken</h1>
+                    <span>PETERNAKAN AYAM CERDAS & E-COMMERCE</span>
+                </div>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html" class="">Beranda</a></li>
+                <li><a href="produk.html" class="active">Katalog Produk</a></li>
+                <li><a href="menu.html" class="">SmartMenu</a></li>
+                <li><a href="quiz.html" class="">Quiz Battle</a></li>
+                <li><a href="game.html" class="">Game</a></li>
+                <li><a href="detail.html?id=1" class="">Detail Produk</a></li>
+                <li><a href="checkout.html" class="">Checkout</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="index.html#iot-section" class="iot-pill">📈 Sensor IoT Kandang</a>
+                <a href="checkout.html" class="cart-icon-btn" title="Keranjang Belanja">
+                    🛍️ <span class="cart-badge">0</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+    
+
+    <main class="container">
+        <div class="section-row-header">
+            <div>
+                <span class="section-kicker">KATALOG LENGKAP FARM SMART</span>
+                <h1 class="section-heading" style="margin-bottom:0;">Ayam Segar, Telur Organik & Sensor IoT</h1>
+            </div>
+        </div>
+
+        <div class="shop-controls">
+            <div class="filter-tabs">
+                <button class="filter-tab active" data-cat="Semua">Semua Produk</button>
+                <button class="filter-tab" data-cat="Ayam Segar">Ayam Segar</button>
+                <button class="filter-tab" data-cat="Telur Organik">Telur Organik</button>
+                <button class="filter-tab" data-cat="Alat & Sensor IoT">Alat & Sensor IoT</button>
+            </div>
+            <input type="text" id="shop-search" class="search-input" placeholder="Cari produk ayam, telur, sensor...">
+        </div>
+
+        <div class="product-grid" id="shop-products-grid"></div>
+    </main>
+
+    
+    <footer>
+        <div class="footer-top-strip">
+            <div class="footer-strip-grid">
+                <div class="strip-item">
+                    <div class="strip-icon">📟</div>
+                    <div>
+                        <h4>IoT Smart Farming</h4>
+                        <p>Kandang terkontrol mikroklimat 24/7 untuk ayam sehat bebas stres dan bebas antibiotik.</p>
+                    </div>
+                </div>
+                <div class="strip-item">
+                    <div class="strip-icon">🛡️</div>
+                    <div>
+                        <h4>100% Halal & Higienis</h4>
+                        <p>Sertifikasi Halal MUI, NKV Level 1, dan uji laboratorium bebas cemaran kimia.</p>
+                    </div>
+                </div>
+                <div class="strip-item">
+                    <div class="strip-icon">🚚</div>
+                    <div>
+                        <h4>Pengiriman Rantai Dingin</h4>
+                        <p>Kurir cold-chain terisolasi menjaga kesegaran daging dan telur tetap prima hingga ke dapur Anda.</p>
+                    </div>
+                </div>
+                <div class="strip-item">
+                    <div class="strip-icon">🏅</div>
+                    <div>
+                        <h4>Kualitas Peternak Mitra</h4>
+                        <p>Mendukung ekosistem peternak lokal dengan transfer teknologi otomatisasi pakan dan sensor.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-main">
+            <div class="footer-col">
+                <div class="brand" style="margin-bottom: 1rem;">
+                    <div class="brand-icon">🐔</div>
+                    <div class="brand-text">
+                        <h1 style="color: #fff;">Farm Smart Chicken</h1>
+                    </div>
+                </div>
+                <p style="font-size: 0.84rem; margin-bottom: 1.2rem;">
+                    Inovasi agriteknologi peternakan ayam pedaging & petelur modern terintegrasi dengan sensor IoT suhu, kelembapan, dan toko daring langsung ke konsumen.
+                </p>
+                <div style="font-size: 0.82rem; display: flex; flex-direction: column; gap: 6px;">
+                    <span>📍 Kawasan Agroteknologi Smart Farm, Malang - Jawa Timur</span>
+                    <span>📞 +62 812-2712-0203</span>
+                    <span>✉️ farmsmartchiken@gmail.com</span>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Halaman Website</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Halaman Utama (Home)</a></li>
+                    <li><a href="produk.html">Katalog Produk (Shop)</a></li>
+                    <li><a href="menu.html">SmartMenu (Ide Masakan)</a></li>
+                    <li><a href="quiz.html">Chicken Quiz Battle (Kuis)</a></li>
+                    <li><a href="game.html">Game Arcade (Egg Catcher & Chicken Run)</a></li>
+                    <li><a href="reward.html">Farm Smart Rewards (Poin & Spin)</a></li>
+                    <li><a href="detail.html?id=1">Detail Produk Pilihan</a></li>
+                    <li><a href="checkout.html">Checkout & Pemesanan</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Kategori Produk</h4>
+                <ul class="footer-links">
+                    <li><a href="produk.html">Daging Ayam Broiler Segar Probiotik</a></li>
+                    <li><a href="produk.html">Fillet Dada & Paha Boneless Sehat</a></li>
+                    <li><a href="produk.html">Telur Ayam Organik Omega-3 & DHA</a></li>
+                    <li><a href="produk.html">Pakan Unggas Fermentasi Starter</a></li>
+                    <li><a href="produk.html">Sensor Telemetri IoT & Smart Relay</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <div class="exam-box">
+                    <span>FARM SMART CHICKEN</span>
+                    <h5>KETENTUAN WEBSITE</h5>
+                    <ul>
+                        <li>✓ 4 Halaman terpisah & saling terhubung</li>
+                        <li>✓ Alur Keranjang, Checkout, & Hitung Otomatis</li>
+                        <li>✓ Jam Operasional: Setiap hari, 06.00 – 20.00 WIB.</li>
+                        <li>✓ Metode Pembayaran: badge COD, Transfer Bank, dan QRIS, sesuai yang ada di checkout.</li>
+                        <li>✓ Tombol Chat WhatsApp: membuka chat ke 0812-2712-0203 dengan pesan sapaan yang sudah terisi.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>© 2026 Farm Smart Chicken Indonesia. Seluruh hak cipta dilindungi undang-undang.</span>
+            <span>Privasi & Kebijakan · Syarat Layanan · Standar Biosekuriti Kandang</span>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script src="rewards.js"></script>
+    <script src="fx.js"></script>
+</body>
+</html>

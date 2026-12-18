@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartMenu Roulette - Farm Smart Chicken</title>
+<link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="fx.css">
+    <script>try{if(sessionStorage.getItem("sf_t")){document.documentElement.classList.add("sf-entering");setTimeout(function(){document.documentElement.classList.remove("sf-entering")},2500)}}catch(e){}</script>
+<style>
+.sm-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1.5rem;align-items:start}
+.sm-lbl{display:flex;justify-content:space-between;font-size:.82rem;font-weight:700;margin:1.1rem 0 .5rem}
+.sm-lbl b{color:var(--emerald-600)}
+.sm-chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.sm-chip{border:1px solid var(--gray-200);background:var(--white);border-radius:99px;padding:.4rem .85rem;font-size:.82rem;font-weight:600;cursor:pointer;transition:all .2s}
+.sm-chip.on{background:var(--emerald-50);border-color:var(--emerald-500);color:var(--emerald-700)}
+.sm-range{width:100%;accent-color:var(--emerald-600)}
+.sm-qty{display:flex;align-items:center;gap:.8rem}
+.sm-qty button{width:34px;height:34px;border-radius:10px;border:1px solid var(--gray-200);background:#fff;font-size:1.1rem;font-weight:800;cursor:pointer}
+.sm-reel{text-align:center;padding:1.2rem;border-radius:16px;background:var(--emerald-50);border:2px dashed var(--emerald-400);margin-bottom:1.2rem}
+.sm-reel .e{font-size:3rem;line-height:1.2}
+.sm-reel .n{font-weight:800;font-size:1.15rem;min-height:1.7rem}
+.sm-reel.spin .e{animation:smShake .25s infinite}
+@keyframes smShake{50%{transform:rotate(-8deg) scale(1.12)}}
+.sm-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
+.sm-tags span{background:var(--gray-100);border-radius:8px;padding:.2rem .6rem;font-size:.75rem;font-weight:700}
+.sm-note{background:#FFFBEB;border:1px solid var(--amber-400);border-radius:10px;padding:.55rem .8rem;font-size:.8rem;margin-bottom:.8rem}
+.sm-res h3{font-size:1.5rem;font-weight:800;letter-spacing:-.4px}
+.sm-res h4{font-size:.9rem;font-weight:800;margin:1rem 0 .3rem}
+.sm-res ol{padding-left:1.2rem;font-size:.88rem;color:var(--gray-500)}
+.sm-res li{margin-bottom:.3rem}
+.sm-btns{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.sm-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1rem;margin-top:1.2rem}
+.sm-card{background:#fff;border:1px solid var(--gray-200);border-radius:16px;padding:1rem;cursor:pointer;text-align:left;transition:transform .25s var(--ease-out),box-shadow .25s}
+.sm-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--emerald-400)}
+.sm-card .e{font-size:1.8rem}
+.sm-card b{display:block;font-size:.92rem;line-height:1.3;margin:.3rem 0}
+.sm-card small{color:var(--gray-500);font-size:.74rem}
+@media(max-width:860px){.sm-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top-bar"><div class="top-bar-inner">
+<div class="top-bar-left"><span class="badge-system">SMART POULTRY SYSTEM</span>
+<span>Suhu Kandang: <strong class="live-temp">28.6°C</strong></span>
+<span>Kelembapan: <strong class="live-hum">64.2% RH</strong></span>
+<span>Status: <strong class="text-emerald">Optimal</strong></span></div>
+<div>Pantau Sensor Real-Time <span class="live-dot"></span></div></div></div>
+
+<header><nav class="navbar">
+<a href="index.html" class="brand"><div class="brand-icon">🐔</div><div class="brand-text"><h1>Farm Smart Chicken</h1><span>PETERNAKAN AYAM CERDAS & E-COMMERCE</span></div></a>
+<ul class="nav-links">
+<li><a href="index.html">Beranda</a></li>
+<li><a href="produk.html">Katalog Produk</a></li>
+<li><a href="menu.html" class="active">SmartMenu</a></li>
+<li><a href="quiz.html" class="">Quiz Battle</a></li>
+                <li><a href="game.html" class="">Game</a></li>
+                <li><a href="detail.html?id=1">Detail Produk</a></li>
+<li><a href="checkout.html">Checkout</a></li>
+</ul>
+<div class="nav-actions">
+<a href="index.html#iot-section" class="iot-pill">📈 Sensor IoT Kandang</a>
+<a href="checkout.html" class="cart-icon-btn" title="Keranjang Belanja">🛍️ <span class="cart-badge">0</span></a>
+</div></nav></header>
+
+<main class="container">
+<div class="section-row-header"><div>
+<span class="section-kicker">SMARTMENU ROULETTE</span>
+<h1 class="section-heading" style="margin-bottom:0">Bingung Masak Apa? Putar Ide Masakan Ayam!</h1>
+<p class="section-sub"><span id="sm-total"></span> ide masakan ayam siap dicoba, disesuaikan dengan budget, bahan, dan jumlah orang.</p>
+</div></div>
+
+<div class="sm-grid">
+<div class="panel-card">
+<h3 style="font-size:1.15rem;font-weight:800">Atur Selera Kamu</h3>
+<div class="sm-lbl"><span>Budget masak (total)</span><b id="sm-bv"></b></div>
+<input type="range" id="sm-budget" class="sm-range" min="20000" max="300000" step="5000" value="75000">
+<div class="sm-lbl"><span>Jumlah orang</span></div>
+<div class="sm-qty"><button type="button" id="sm-dec">−</button><b id="sm-ppl" style="min-width:2rem;text-align:center;font-size:1.1rem">4</b><button type="button" id="sm-inc">+</button><small style="color:var(--gray-500)">orang</small></div>
+<div class="sm-lbl"><span>Bahan ayam yang tersedia</span><small style="color:var(--gray-500);font-weight:500">kosong = semua</small></div>
+<div class="sm-chips" id="sm-cuts"></div>
+<div class="sm-lbl"><span>Selera pedas</span></div>
+<div class="sm-chips" id="sm-spice"></div>
+<button type="button" id="sm-go" class="btn btn-emerald" style="width:100%;margin-top:1.5rem;padding:.95rem;font-size:1rem">🎲 Cari Menu!</button>
+</div>
+
+<div class="panel-card sm-res" id="hasil">
+<div class="sm-reel" id="sm-reel"><div class="e">🍗</div><div class="n">Tekan “Cari Menu!” untuk mulai</div></div>
+<div id="sm-out"></div>
+</div>
+</div>
+
+<section style="margin-top:3.5rem">
+<span class="section-kicker">SEMUA MENU</span>
+<h2 class="section-heading" style="font-size:1.5rem">Jelajahi Seluruh Ide Masakan</h2>
+<div class="shop-controls" style="margin-top:1rem">
+<div class="filter-tabs" id="sm-tabs"></div>
+<input type="text" id="sm-search" class="search-input" placeholder="Cari menu, contoh: rendang, sup, geprek...">
+</div>
+<p id="sm-count" class="section-sub" style="margin-top:.8rem"></p>
+<div class="sm-gal" id="sm-gal"></div>
+</section>
+</main>
+
+<footer>
+        <div class="footer-top-strip">
+            <div class="footer-strip-grid">
+                <div class="strip-item">
+                    <div class="strip-icon">📟</div>
+                    <div>
+                        <h4>IoT Smart Farming</h4>
+                        <p>Kandang terkontrol mikroklimat 24/7 untuk ayam sehat bebas stres dan bebas antibiotik.</p>
+                    </div>
+                </div>
+                <div class="strip-item">
+                    <div class="strip-icon">🛡️</div>
+                    <div>
+                        <h4>100% Halal & Higienis</h4>
+                        <p>Sertifikasi Halal MUI, NKV Level 1, dan uji laboratorium bebas cemaran kimia.</p>
+                    </div>
+                </div>
+                <div class="strip-item">
+                    <div class="strip-icon">🚚</div>
+                    <div>
+                        <h4>Pengiriman Rantai Dingin</h4>
+                        <p>Kurir cold-chain terisolasi menjaga kesegaran daging dan telur tetap prima hingga ke dapur Anda.</p>
+                    </div>
+                </div>
+                <div class="strip-item">
+                    <div class="strip-icon">🏅</div>
+                    <div>
+                        <h4>Kualitas Peternak Mitra</h4>
+                        <p>Mendukung ekosistem peternak lokal dengan transfer teknologi otomatisasi pakan dan sensor.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-main">
+            <div class="footer-col">
+                <div class="brand" style="margin-bottom: 1rem;">
+                    <div class="brand-icon">🐔</div>
+                    <div class="brand-text">
+                        <h1 style="color: #fff;">Farm Smart Chicken</h1>
+                    </div>
+                </div>
+                <p style="font-size: 0.84rem; margin-bottom: 1.2rem;">
+                    Inovasi agriteknologi peternakan ayam pedaging & petelur modern terintegrasi dengan sensor IoT suhu, kelembapan, dan toko daring langsung ke konsumen.
+                </p>
+                <div style="font-size: 0.82rem; display: flex; flex-direction: column; gap: 6px;">
+                    <span>📍 Kawasan Agroteknologi Smart Farm, Malang - Jawa Timur</span>
+                    <span>📞 +62 812-2712-0203</span>
+                    <span>✉️ farmsmartchiken@gmail.com</span>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Halaman Website</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Halaman Utama (Home)</a></li>
+                    <li><a href="produk.html">Katalog Produk (Shop)</a></li>
+                    <li><a href="menu.html">SmartMenu (Ide Masakan)</a></li>
+                    <li><a href="quiz.html">Chicken Quiz Battle (Kuis)</a></li>
+                    <li><a href="game.html">Game Arcade (Egg Catcher & Chicken Run)</a></li>
+                    <li><a href="reward.html">Farm Smart Rewards (Poin & Spin)</a></li>
+                    <li><a href="detail.html?id=1">Detail Produk Pilihan</a></li>
+                    <li><a href="checkout.html">Checkout & Pemesanan</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Kategori Produk</h4>
+                <ul class="footer-links">
+                    <li><a href="produk.html">Daging Ayam Broiler Segar Probiotik</a></li>
+                    <li><a href="produk.html">Fillet Dada & Paha Boneless Sehat</a></li>
+                    <li><a href="produk.html">Telur Ayam Organik Omega-3 & DHA</a></li>
+                    <li><a href="produk.html">Pakan Unggas Fermentasi Starter</a></li>
+                    <li><a href="produk.html">Sensor Telemetri IoT & Smart Relay</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <div class="exam-box">
+                    <span>FARM SMART CHICKEN</span>
+                    <h5>KETENTUAN WEBSITE</h5>
+                    <ul>
+                        <li>✓ 4 Halaman terpisah & saling terhubung</li>
+                        <li>✓ Alur Keranjang, Checkout, & Hitung Otomatis</li>
+                        <li>✓ Jam Operasional: Setiap hari, 06.00 – 20.00 WIB.</li>
+                        <li>✓ Metode Pembayaran: badge COD, Transfer Bank, dan QRIS, sesuai yang ada di checkout.</li>
+                        <li>✓ Tombol Chat WhatsApp: membuka chat ke 0812-2712-0203 dengan pesan sapaan yang sudah terisi.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>© 2026 Farm Smart Chicken Indonesia. Seluruh hak cipta dilindungi undang-undang.</span>
+            <span>Privasi & Kebijakan · Syarat Layanan · Standar Biosekuriti Kandang</span>
+        </div>
+    </footer>
+
+<script src="app.js"></script>
+    <script src="rewards.js"></script>
+    <script src="fx.js"></script>
+<script>
+(function(){
+// emoji|nama|bahan(d dada,p paha,s sayap,u utuh/potong,c ceker,j hati-ampela)|metode|menit|level|biaya/orang(rb)|pedas 0-3|bumbu
+const RAW=`🍗|Ayam Goreng Lengkuas|u,p|g|50|1|13|0|bawang putih, bawang merah, lengkuas, kunyit, ketumbar, garam
+🍗|Ayam Goreng Kremes|u,p|g|60|2|14|0|bawang putih, kemiri, kunyit, ketumbar, tepung beras, daun salam
+🧈|Ayam Goreng Mentega|d,p|g|30|2|15|0|mentega, bawang bombay, saus tiram, kecap manis, lada
+🌶️|Ayam Geprek Sambal Bawang|d|g|30|1|14|3|tepung bumbu, cabai rawit, bawang putih, garam, gula
+🍗|Ayam Goreng Tepung Crispy|d,p|g|30|1|13|0|tepung terigu, maizena, bawang putih bubuk, lada, baking powder
+🧄|Ayam Goreng Bawang Putih|p,s|g|30|1|12|0|bawang putih banyak, lada, garam, kecap asin
+💛|Ayam Goreng Kuning Kunyit|u,p,s|g|40|1|12|0|kunyit, jahe, bawang putih, ketumbar, garam
+🍱|Chicken Katsu|d|g|35|2|16|0|tepung panir, telur, tepung terigu, lada, garam
+🥥|Ayam Goreng Serundeng|u,p|g|60|2|14|1|kelapa parut, ketumbar, gula merah, lengkuas, cabai
+🍯|Sayap Ayam Goreng Madu|s|g|35|1|13|0|madu, kecap manis, bawang putih, jahe, lada
+🔥|Sayap Ayam Buffalo|s|g|40|2|14|2|saus sambal, mentega, cuka, bawang putih bubuk, cabai bubuk
+🇯🇵|Chicken Karaage|d,p|g|30|2|15|0|jahe, bawang putih, kecap asin, tepung maizena, minyak wijen
+🧒|Nugget Ayam Rumahan|d|g|45|2|12|0|wortel, telur, tepung roti, bawang putih, lada
+🌶️|Ayam Penyet Sambal Terasi|p,u|g|40|1|14|3|cabai rawit, terasi, tomat, bawang putih, jeruk limau
+🦶|Ceker Goreng Krispi|c|g|60|2|9|1|bawang putih, kunyit, tepung beras, ketumbar, garam
+🍳|Hati Ampela Goreng Bumbu Kuning|j|g|40|1|9|0|kunyit, bawang putih, ketumbar, garam, daun salam
+🇰🇷|Ayam Goreng Korea Yangnyeom|s,d|g|40|2|16|2|gochujang, bawang putih, madu, kecap asin, wijen
+🥢|Sayap Goreng Saus Tiram Wijen|s|g|35|1|13|0|saus tiram, wijen, bawang putih, madu, lada
+🍗|Ayam Goreng Bumbu Ungkep Padang|u,p|g|55|2|14|1|cabai merah, bawang merah, jahe, daun jeruk, kunyit
+🥚|Ayam Goreng Telur Asin|d,p|g|35|2|15|0|telur asin, bawang putih, daun kari, mentega, cabai
+🌶️|Ayam Rica-Rica|u,p,d|t|45|2|14|3|cabai merah, cabai rawit, bawang merah, jahe, daun jeruk, serai
+🌿|Ayam Woku Belanga|u,p|t|50|2|14|3|cabai, kemangi, daun jeruk, kunyit, jahe, serai, tomat
+🥫|Ayam Kecap Pedas Manis|u,p,s|t|35|1|13|1|kecap manis, bawang bombay, bawang putih, cabai, jahe
+🦪|Ayam Saus Tiram|d|t|25|1|14|0|saus tiram, bawang bombay, bawang putih, jahe, kecap manis
+🍍|Ayam Saus Asam Manis|d|t|30|1|14|0|nanas, paprika, saus tomat, bawang bombay, cuka
+🫑|Ayam Cabai Hijau|p,u|t|40|1|13|2|cabai hijau, bawang merah, bawang putih, tomat hijau, garam
+🌶️|Ayam Sambal Matah|d,p|t|30|1|14|2|bawang merah, serai, cabai rawit, daun jeruk, jeruk limau
+🍱|Ayam Teriyaki|d,p|t|25|1|15|0|kecap asin, madu, bawang putih, jahe, wijen
+🥜|Ayam Kung Pao|d|t|30|2|16|2|kacang tanah, cabai kering, bawang putih, kecap asin, cuka
+⚫|Ayam Lada Hitam|d,p|t|25|1|15|1|lada hitam, bawang bombay, saus tiram, kecap manis, mentega
+🌿|Ayam Suwir Pedas Kemangi|d|t|35|1|12|3|cabai rawit, kemangi, bawang merah, bawang putih, tomat
+🧂|Ayam Cabe Garam|d,p|t|30|1|14|2|cabai rawit, bawang putih, daun bawang, garam, lada
+🍳|Orak-Arik Ayam Telur|d|t|20|1|11|0|telur, bawang putih, daun bawang, wortel, saus tiram
+🫚|Ayam Jahe Bawang Bombay|d,p|t|25|1|13|0|jahe, bawang bombay, bawang putih, kecap, lada
+🏝️|Ayam Taliwang|u,s|t|60|2|14|3|cabai keriting, terasi, tomat, kemiri, kecap manis
+🌶️|Ati Ampela Balado|j|t|35|1|10|3|cabai merah, bawang merah, bawang putih, tomat, jeruk nipis
+🍛|Ayam Kari Kering|p,u|t|45|2|15|1|bubuk kari, bawang bombay, cabai, daun jeruk, kentang
+🥦|Tumis Ayam Brokoli|d|t|20|1|13|0|brokoli, bawang putih, saus tiram, jahe, wortel
+🍜|Mie Goreng Ayam Suwir|d|t|25|1|12|1|mie, kecap manis, bawang putih, sawi, telur
+🍚|Nasi Goreng Ayam Kampung|d,p|t|20|1|12|1|nasi putih, bawang merah, cabai, kecap manis, telur
+🌶️|Ayam Bumbu Rujak|u,p|t|50|2|14|3|cabai merah, bawang merah, kencur, gula merah, asam jawa
+🍜|Mie Ayam Jamur|d,p|t|35|1|12|0|mie, jamur, kecap manis, bawang putih, sawi, bawang goreng
+🦶|Ceker Mercon|c|t|60|1|9|3|cabai rawit merah, bawang putih, bawang merah, tomat, jeruk limau
+🫘|Ayam Tauco|d,p|t|30|1|13|1|tauco, bawang putih, cabai, jahe, daun bawang
+🍲|Soto Ayam Lamongan|u,p|k|60|2|13|0|kunyit, jahe, serai, bawang putih, kemiri, koya, soun
+🍲|Soto Ayam Bening|d,p|k|45|1|12|0|jahe, serai, bawang putih, daun jeruk, seledri
+🥕|Sup Ayam Klaten|u,p|k|45|1|12|0|wortel, kentang, bawang putih, bawang merah, seledri, pala
+⚪|Bakso Ayam Kuah|d|k|50|2|12|0|tepung tapioka, bawang putih, es batu, lada, sawi
+🦶|Sop Ceker Pedas|c|k|75|1|9|2|bawang putih, jahe, cabai rawit, wortel, daun bawang
+🌽|Sup Jagung Ayam|d|k|30|1|11|0|jagung manis, telur, wortel, jahe, daun bawang
+🇹🇭|Tom Yum Ayam|d,p|k|30|2|14|3|serai, lengkuas, daun jeruk, cabai rawit, jeruk limau, jamur
+🍜|Sup Kimlo Ayam|d,p|k|35|1|12|0|bihun, wortel, jamur, bawang putih, lada
+⚫|Rawon Ayam|p,u|k|70|3|14|1|kluwek, bawang merah, kemiri, ketumbar, tauge, telur asin
+🥬|Sayur Asem Ayam|p|k|40|1|11|1|asam jawa, kacang panjang, jagung, labu siam, melinjo
+🥣|Bubur Ayam Kampung|d,p|k|60|2|11|0|beras, kunyit, bawang goreng, daun bawang, kerupuk
+🍄|Sop Sayap Ayam Jamur|s|k|35|1|11|0|jamur, wortel, bawang putih, lada, daun bawang
+🍋|Garang Asem Ayam|p,u|k|50|2|14|2|belimbing wuluh, cabai, tomat, daun salam, bawang merah
+🧀|Sup Makaroni Ayam|d|k|30|1|11|0|makaroni, wortel, kentang, susu, bawang putih
+🥘|Tongseng Ayam|u,p|k|50|2|15|2|kol, tomat, kecap manis, kemiri, kapulaga
+🥫|Semur Ayam Betawi|u,p|k|45|1|13|0|kecap manis, pala, cengkih, bawang merah, kentang
+🍋|Sup Ayam Jahe Lemon|d,s|k|30|1|11|0|jahe, lemon, bawang putih, wortel, lada
+🧄|Sup Ayam Bawang Putih Korea (Samgyetang)|u|k|90|2|17|0|bawang putih, jahe, beras ketan, jujube, daun bawang
+🥥|Opor Ayam|u,p|n|60|2|15|0|santan, bawang putih, kemiri, ketumbar, serai, lengkuas, daun salam
+🥥|Gulai Ayam|u,p|n|65|2|15|2|santan, kunyit, jahe, lengkuas, cabai merah, kapulaga
+🍛|Kari Ayam Kentang|u,p|n|55|2|15|1|santan, bubuk kari, kentang, bawang bombay, daun kari
+🥬|Lodeh Ayam|d,p|n|40|1|13|1|santan, labu siam, cabai, bawang putih, lengkuas
+🌶️|Ayam Lombok Ijo Santan|p,u|n|45|2|14|3|cabai hijau, santan, bawang merah, tomat hijau, daun jeruk
+🟤|Kalio Ayam|u,p|n|70|3|16|1|santan kental, cabai merah, lengkuas, serai, daun kunyit
+🥩|Rendang Ayam|p,u|n|90|3|17|2|santan, cabai merah, lengkuas, serai, kelapa sangrai, daun jeruk
+🥔|Sambal Goreng Ati Ampela|j|n|40|1|10|2|santan, cabai merah, bawang, kentang, petai
+🇯🇵|Kari Ayam Jepang|d,p|n|40|1|15|0|roux kari, kentang, wortel, bawang bombay, apel
+🍚|Ayam Bumbu Kuning Santan|p,u,s|n|50|1|14|1|santan, kunyit, bawang putih, ketumbar, daun salam
+🥜|Ayam Satay Santan Kacang|d,p|n|45|2|15|1|selai kacang, santan, bawang putih, cabai, kecap manis
+🔥|Ayam Bakar Madu|u,p,s|b|50|1|14|0|madu, kecap manis, bawang putih, jahe, mentega
+🔥|Ayam Bakar Kecap|u,p|b|50|1|13|1|kecap manis, bawang merah, bawang putih, cabai, jahe
+🔥|Ayam Bakar Padang|u,p|b|60|2|15|2|cabai merah, lengkuas, serai, daun jeruk, kunyit, santan
+🍗|Ayam Panggang Oven Utuh|u|b|90|2|15|0|mentega, bawang putih, rosemary, lada, kentang
+🍢|Sate Ayam Madura|d,p|b|45|2|14|1|kecap manis, bawang merah, kacang tanah, tusuk sate
+🌶️|Sate Taichan|d|b|30|1|13|3|jeruk limau, sambal rawit, garam, lada, mentega
+🏝️|Ayam Bakar Bumbu Bali|p,s|b|40|1|13|2|cabai, bawang merah, kemiri, terasi, daun jeruk
+🍯|Sayap Bakar BBQ|s|b|40|1|13|0|saus BBQ, madu, bawang putih, kecap manis
+🍋|Ayam Panggang Lemon Herbs|d,p|b|40|1|15|0|lemon, oregano, bawang putih, minyak zaitun, lada
+🦶|Ceker Bakar Pedas Manis|c|b|60|1|9|2|kecap manis, cabai, bawang putih, jahe, saus tiram
+🍢|Sate Ati Ampela|j|b|40|1|9|0|kecap manis, bawang merah, bawang putih, ketumbar, tusuk sate
+🌿|Ayam Bakar Taliwang Kemangi|u,s|b|55|2|14|3|cabai keriting, terasi, tomat, kemangi, kecap manis
+🍃|Pepes Ayam Kemangi|d,p|x|60|2|13|2|kemangi, cabai, bawang merah, tomat, daun pisang
+🫚|Ayam Tim Jahe|d,p|x|40|1|12|0|jahe, jamur kuping, bawang putih, kecap asin, wortel
+🧅|Ayam Kukus Saus Bawang|d|x|30|1|13|0|bawang bombay, bawang putih, saus tiram, lada, daun bawang
+🇸🇬|Nasi Ayam Hainan|d,p,u|x|60|2|14|0|jahe, bawang putih, daun pandan, minyak wijen, mentimun
+🥗|Salad Ayam Suwir Dada|d|x|25|1|11|0|selada, tomat, mentimun, mayones, lada
+🌴|Ayam Betutu Kukus|u|x|120|3|18|3|cabai, kemiri, kunyit, jahe, kencur, daun jeruk, serai
+🥟|Siomay Ayam Kukus|d|x|45|2|12|0|tepung tapioka, bawang putih, wortel, kulit pangsit, saus kacang
+🌯|Pepes Ati Ampela|j|x|50|2|10|2|cabai, bawang merah, tomat, kemangi, daun pisang`;
+
+const M={g:"Goreng",t:"Tumis",k:"Berkuah",n:"Santan",b:"Bakar",x:"Kukus"};
+const CUT={d:["Dada","dada ayam",130],p:["Paha","paha ayam",130],s:["Sayap","sayap ayam",130],u:["Utuh/Potong","ayam utuh/potong",250],c:["Ceker","ceker ayam",120],j:["Hati-Ampela","hati-ampela",90]};
+const PROD={d:[4,500],p:[5,500],s:[8,1000],u:[8,1000]};
+const LV=["","Mudah","Sedang","Menantang"];
+const STEP={
+g:["Cuci {c} hingga bersih, lumuri air jeruk nipis dan garam, diamkan 10 menit.","Siapkan bumbu: {b}. Ungkep bersama {c} dengan sedikit air hingga bumbu meresap.","Panaskan minyak cukup banyak, goreng dengan api sedang hingga keemasan dan matang merata.","Tiriskan, sajikan hangat dengan nasi, lalapan, dan sambal."],
+t:["Potong {c} sesuai selera, cuci bersih, lumuri jeruk nipis.","Siapkan {b}; iris atau haluskan, lalu tumis hingga harum.","Masukkan {c}, aduk hingga berubah warna, tambah sedikit air dan masak sampai bumbu meresap dan matang.","Koreksi rasa, angkat, sajikan dengan nasi hangat."],
+k:["Rebus {c} dengan air hingga empuk, buang buih agar kuah jernih.","Tumis {b} sampai harum, masukkan ke dalam kuah rebusan.","Didihkan 15–20 menit dengan api kecil, koreksi garam dan lada.","Sajikan panas dengan nasi, bawang goreng, dan sambal."],
+n:["Cuci {c}, lumuri jeruk nipis, diamkan sebentar.","Tumis bumbu ({b}) sampai harum dan matang.","Masukkan {c}, aduk rata, tuang santan; masak api kecil sambil sesekali diaduk agar santan tidak pecah.","Masak hingga empuk dan kuah mengental, sajikan dengan nasi atau lontong."],
+b:["Cuci {c}, lumuri bumbu ({b}), marinasi minimal 30 menit.","Ungkep sebentar agar matang sampai ke dalam.","Bakar/panggang di atas bara, teflon, atau oven sambil dioles sisa bumbu hingga harum.","Sajikan dengan lalapan, sambal, dan nasi."],
+x:["Cuci {c}, lumuri jeruk nipis lalu bumbui dengan {b}.","Bungkus dengan daun pisang atau tata di wadah tahan panas.","Kukus 30–40 menit hingga matang dan bumbu meresap.","Sajikan hangat dengan nasi putih."]};
+
+const MENUS=RAW.split("\n").map((l,i)=>{const a=l.split("|");return{id:i,e:a[0],n:a[1],cuts:a[2].split(","),m:a[3],t:+a[4],lv:+a[5],cost:+a[6]*1000,sp:+a[7],b:a[8]}});
+const $=id=>document.getElementById(id);
+let people=4,sel=new Set(),spice="any",busy=false,last=-1,mTab="Semua",q="";
+const hot=n=>n?"🌶️".repeat(n):"Tidak pedas";
+
+$("sm-total").textContent=MENUS.length;
+const bud=$("sm-budget");
+const showBud=()=>$("sm-bv").textContent=formatRp(+bud.value);
+bud.oninput=showBud;showBud();
+$("sm-dec").onclick=()=>{people=Math.max(1,people-1);$("sm-ppl").textContent=people};
+$("sm-inc").onclick=()=>{people=Math.min(30,people+1);$("sm-ppl").textContent=people};
+
+$("sm-cuts").innerHTML=Object.keys(CUT).map(k=>`<button type="button" class="sm-chip" data-k="${k}">${CUT[k][0]}</button>`).join("");
+$("sm-cuts").onclick=e=>{const b=e.target.closest(".sm-chip");if(!b)return;b.classList.toggle("on");sel.has(b.dataset.k)?sel.delete(b.dataset.k):sel.add(b.dataset.k)};
+const SP=[["any","Semua"],["no","Tidak pedas"],["yes","Pedas"]];
+$("sm-spice").innerHTML=SP.map(s=>`<button type="button" class="sm-chip${s[0]==="any"?" on":""}" data-s="${s[0]}">${s[1]}</button>`).join("");
+$("sm-spice").onclick=e=>{const b=e.target.closest(".sm-chip");if(!b)return;spice=b.dataset.s;[...$("sm-spice").children].forEach(c=>c.classList.toggle("on",c===b))};
+
+function pool(){
+  const budget=+bud.value;
+  const okCut=m=>!sel.size||m.cuts.some(c=>sel.has(c));
+  const okSp=m=>spice==="any"||(spice==="no"?m.sp===0:m.sp>=2);
+  const okBud=m=>m.cost*people<=budget;
+  let l=MENUS.filter(m=>okCut(m)&&okSp(m)&&okBud(m));
+  if(l.length)return{l,note:""};
+  l=MENUS.filter(m=>okCut(m)&&okSp(m)).sort((a,b)=>a.cost-b.cost).slice(0,6);
+  if(l.length)return{l,note:`Budget ${formatRp(budget)} terlalu ketat untuk ${people} orang dengan pilihan ini, jadi ini menu termurah yang cocok. Naikkan budget atau kurangi porsi.`};
+  l=MENUS.filter(okCut).sort((a,b)=>a.cost-b.cost).slice(0,6);
+  return{l,note:"Belum ada menu yang cocok dengan semua pilihan, jadi selera pedas diabaikan dulu."};
+}
+
+function mainCut(m){return m.cuts.find(c=>sel.has(c))||m.cuts[0]}
+
+function render(m,note=""){
+  const c=mainCut(m),ct=CUT[c],g=ct[2]*people,total=m.cost*people,budget=+bud.value;
+  const diff=budget-total;
+  const steps=STEP[m.m].map(s=>s.replace(/\{c\}/g,ct[1]).replace(/\{b\}/g,m.b));
+  const pr=PROD[c];
+  $("sm-out").innerHTML=`${note?`<div class="sm-note">ℹ️ ${note}</div>`:""}
+  <h3>${m.e} ${m.n}</h3>
+  <div class="sm-tags"><span>${M[m.m]}</span><span>⏱️ ${m.t} menit</span><span>👩‍🍳 ${LV[m.lv]}</span><span>${hot(m.sp)}</span><span>👥 ${people} porsi</span></div>
+  <p style="font-size:.9rem">Estimasi biaya: <strong style="color:var(--emerald-600)">${formatRp(total)}</strong> (${formatRp(m.cost)}/porsi) · ${diff>=0?`hemat ${formatRp(diff)} dari budget`:`<span style="color:#DC2626">lebih ${formatRp(-diff)} dari budget</span>`}</p>
+  <h4>Bahan Utama</h4><p style="font-size:.88rem;color:var(--gray-500)">±${g>=1000?(g/1000).toFixed(1).replace(".",",")+" kg":g+" g"} ${ct[1]}</p>
+  <h4>Bumbu</h4><p style="font-size:.88rem;color:var(--gray-500)">${m.b} (secukupnya untuk ${people} porsi)</p>
+  <h4>Cara Membuat</h4><ol>${steps.map(s=>`<li>${s}</li>`).join("")}</ol>
+  <div class="sm-btns">
+  <button type="button" class="btn btn-emerald" id="sm-again">🎲 Putar Lagi</button>
+  <button type="button" class="btn btn-outline" id="sm-buy">🛒 Beli Ayamnya di Farm Smart</button>
+  <a class="btn btn-outline" target="_blank" rel="noopener" href="https://wa.me/6281227120203?text=${encodeURIComponent(`Halo Farm Smart, saya mau masak ${m.n} untuk ${people} orang. Bisa dibantu pilih ${ct[1]}?`)}">💬 Tanya via WhatsApp</a></div>`;
+  $("sm-again").onclick=spin;
+  $("sm-buy").onclick=()=>{
+    if(!pr){showToast(`${ct[0]} belum dijual di Farm Smart, bisa dicari di pasar terdekat ya.`);return}
+    addToCart(pr[0],Math.max(1,Math.ceil(g/pr[1])));
+  };
+}
+
+function spin(){
+  if(busy)return;busy=true;
+  const {l,note}=pool();
+  let pick;do{pick=l[Math.floor(Math.random()*l.length)]}while(l.length>1&&pick.id===last);
+  last=pick.id;
+  const reel=$("sm-reel"),go=$("sm-go");
+  go.disabled=true;reel.classList.add("spin");
+  const fast=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let i=0;const N=fast?1:24;
+  (function tick(){
+    const m=i<N?MENUS[Math.floor(Math.random()*MENUS.length)]:pick;
+    reel.querySelector(".e").textContent=m.e;reel.querySelector(".n").textContent=m.n;
+    if(i++<N){setTimeout(tick,55+i*i*0.35)}
+    else{reel.classList.remove("spin");go.disabled=false;busy=false;render(pick,note)}
+  })();
+}
+$("sm-go").onclick=()=>{spin();$("hasil").scrollIntoView({behavior:"smooth",block:"nearest"})};
+
+// Galeri semua menu
+const tabs=["Semua",...Object.values(M)];
+$("sm-tabs").innerHTML=tabs.map(t=>`<button type="button" class="filter-tab${t==="Semua"?" active":""}" data-t="${t}">${t==="Semua"?"Semua Menu":t}</button>`).join("");
+$("sm-tabs").onclick=e=>{const b=e.target.closest(".filter-tab");if(!b)return;mTab=b.dataset.t;[...$("sm-tabs").children].forEach(c=>c.classList.toggle("active",c===b));gal()};
+$("sm-search").oninput=e=>{q=e.target.value.toLowerCase();gal()};
+function gal(){
+  const l=MENUS.filter(m=>(mTab==="Semua"||M[m.m]===mTab)&&(m.n.toLowerCase().includes(q)||m.b.includes(q)));
+  $("sm-count").textContent=`Menampilkan ${l.length} dari ${MENUS.length} menu`;
+  $("sm-gal").innerHTML=l.length?l.map(m=>`<button type="button" class="sm-card" data-i="${m.id}"><span class="e">${m.e}</span><b>${m.n}</b><small>${M[m.m]} · ${m.t} mnt · ${formatRp(m.cost)}/porsi</small></button>`).join(""):`<p style="grid-column:1/-1;text-align:center;color:#64748B;padding:2rem">Menu tidak ditemukan.</p>`;
+}
+$("sm-gal").onclick=e=>{const c=e.target.closest(".sm-card");if(!c)return;const m=MENUS[+c.dataset.i];last=m.id;$("sm-reel").querySelector(".e").textContent=m.e;$("sm-reel").querySelector(".n").textContent=m.n;render(m);$("hasil").scrollIntoView({behavior:"smooth",block:"center"})};
+gal();
+})();
+</script>
+</body>
+</html>
